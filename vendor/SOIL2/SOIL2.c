@@ -292,28 +292,27 @@ int SOIL_GL_ExtensionSupported(const char *extension)
 		if ( NULL == soilGlGetStringiFunc )
 		{
 			soilGlGetStringiFunc = (P_SOIL_glGetStringiFunc)SOIL_GL_GetProcAddress("glGetStringi");
-
-			if ( NULL == soilGlGetStringiFunc )
-			{
-				return 0;
-			}
 		}
 
-		#ifndef GL_NUM_EXTENSIONS
-		#define GL_NUM_EXTENSIONS 0x821D
-		#endif
-		glGetIntegerv(GL_NUM_EXTENSIONS, &num_exts);
-		for (i = 0; i < num_exts; i++)
+		if (soilGlGetStringiFunc != NULL)
 		{
-			const char *thisext = (const char *) soilGlGetStringiFunc(GL_EXTENSIONS, i);
-
-			if (strcmp(thisext, extension) == 0)
+			#ifndef GL_NUM_EXTENSIONS
+			#define GL_NUM_EXTENSIONS 0x821D
+			#endif
+			glGetIntegerv(GL_NUM_EXTENSIONS, &num_exts);
+			for (i = 0; i < num_exts; i++)
 			{
-				return 1;
+				const char *thisext = (const char *) soilGlGetStringiFunc(GL_EXTENSIONS, i);
+
+				if (strcmp(thisext, extension) == 0)
+				{
+					return 1;
+				}
 			}
+
+			return 0;
 		}
 
-		return 0;
 	}
 	#endif
 
